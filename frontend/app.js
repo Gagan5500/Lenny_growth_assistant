@@ -138,6 +138,34 @@ async function loadArtifact(artifactId) {
   window._currentArtifactContent = art.content;
 }
 
+async function copyArtifactContent() {
+  const content = window._currentArtifactContent;
+  if (!content) return;
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(content);
+    } else {
+      const helper = document.createElement("textarea");
+      helper.value = content;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.opacity = "0";
+      document.body.appendChild(helper);
+      helper.select();
+      document.execCommand("copy");
+      helper.remove();
+    }
+
+    const button = el("artifact-copy");
+    button.textContent = "Copied";
+    window.setTimeout(() => { button.textContent = "Copy"; }, 1200);
+  } catch (_) {
+    el("artifact-copy").textContent = "Copy failed";
+    window.setTimeout(() => { el("artifact-copy").textContent = "Copy"; }, 1200);
+  }
+}
+
 async function sendMessage() {
   const input = el("input");
   const text = input.value.trim();
@@ -195,11 +223,8 @@ el("artifact-close").onclick = () => {
   el("artifact-empty").style.display = "block";
   el("artifact-title").textContent = "Artifact Viewer";
 };
-el("artifact-copy").onclick = () => {
-  if (window._currentArtifactContent) {
-    navigator.clipboard.writeText(window._currentArtifactContent);
-  }
-};
+el("artifact-copy").onclick = copyArtifactContent;
+el("artifact-markdown").onclick = copyArtifactContent;
 
 checkHealth();
 loadSessions().then(() => {

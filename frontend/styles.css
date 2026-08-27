@@ -126,5 +126,6 @@ body {
 #artifact-frame { flex: 1; border: none; background: white; }
 #artifact-markdown {
   flex: 1; overflow-y: auto; margin: 0; padding: 16px; white-space: pre-wrap;
-  font-family: ui-monospace, monospace; font-size: 13px; color: var(--text);
+  font-family: ui-monospace, monospace; font-size: 13px; color: var(--text); cursor: copy;
 }
+#artifact-markdown:focus { outline: 1px solid var(--accent); outline-offset: -1px; }
