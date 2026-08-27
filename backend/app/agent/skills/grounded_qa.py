@@ -64,7 +64,7 @@ def answer(question: str, history: list[dict] | None = None) -> dict:
         }
     )
 
-    text, provider = generate_with_fallback(SYSTEM_PROMPT, messages, max_tokens=1200)
+    text, provider = generate_with_fallback(SYSTEM_PROMPT, messages, max_tokens=600)
 
     sources = [
         {

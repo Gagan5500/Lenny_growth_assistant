@@ -122,7 +122,7 @@ class OllamaProvider(LLMProvider):
     def generate(self, system: str, messages: list[dict], max_tokens: int = 1500) -> str:
         prompt_messages = [{"role": "system", "content": system}, *messages]
         try:
-            with httpx.Client(timeout=120.0) as client:
+            with httpx.Client(timeout=300.0) as client:
                 resp = client.post(
                     f"{self.settings.ollama_base_url}/api/chat",
                     json={
