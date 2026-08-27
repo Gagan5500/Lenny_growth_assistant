@@ -1,0 +1,69 @@
+version: "3.9"
+
+# One-command startup:  docker compose up --build
+#
+# Notes:
+# - Ollama is NOT containerized here on purpose. The assignment's mandatory
+#   local-model path is your host's `ollama serve` (GPU/Metal acceleration
+#   works there; it does not inside a plain Linux container on most laptops).
+#   The backend reaches it via host.docker.internal — see OLLAMA_BASE_URL below.
+# - Postgres IS containerized so persistence works out of the box with zero
+#   external accounts. Swap DATABASE_URL to a Supabase/Railway DSN any time.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lenny
+      POSTGRES_PASSWORD: lenny
+      POSTGRES_DB: lenny_assistant
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lenny -d lenny_assistant"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: docker
+      LOG_LEVEL: INFO
+      DATABASE_URL: postgresql+psycopg2://lenny:lenny@postgres:5432/lenny_assistant
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      PROVIDER_FALLBACK_ORDER: ${PROVIDER_FALLBACK_ORDER:-ollama}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-4-6}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      # host.docker.internal lets the container reach Ollama running on your host machine
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.1:8b}
+      TRANSCRIPTS_DIR: /app/data/lennys-podcast-transcripts/episodes
+      INDEX_PATH: /app/data/index
+      CORS_ORIGINS: "*"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  pg_data:

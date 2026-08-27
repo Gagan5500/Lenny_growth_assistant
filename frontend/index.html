@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lenny Growth Assistant</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>Lenny Growth Assistant</h1>
+        <button id="new-chat-btn" class="btn-primary">+ New chat</button>
+      </div>
+      <div id="session-list" class="session-list"></div>
+      <div class="sidebar-footer">
+        <div class="provider-badge" id="provider-badge">Provider: —</div>
+        <div class="health-badge" id="health-badge">Checking health…</div>
+      </div>
+    </aside>
+
+    <main class="chat-pane">
+      <div id="messages" class="messages"></div>
+
+      <div class="composer">
+        <select id="skill-select">
+          <option value="auto">Auto</option>
+          <option value="grounded_qa">Grounded Q&amp;A</option>
+          <option value="ship30_essay">Ship 30/30 Essay</option>
+          <option value="artifact">Artifact</option>
+        </select>
+        <textarea id="input" placeholder="Ask about product & growth from Lenny's Podcast…" rows="2"></textarea>
+        <button id="send-btn" class="btn-primary">Send</button>
+      </div>
+    </main>
+
+    <section class="artifact-pane" id="artifact-pane">
+      <div class="artifact-header">
+        <span id="artifact-title">Artifact Viewer</span>
+        <div>
+          <button id="artifact-copy" title="Copy content">Copy</button>
+          <button id="artifact-close" title="Close">✕</button>
+        </div>
+      </div>
+      <div id="artifact-empty" class="artifact-empty">
+        Generated Markdown or HTML artifacts will render here, sandboxed from the rest of the app.
+      </div>
+      <iframe id="artifact-frame" sandbox="allow-same-origin" style="display:none;"></iframe>
+      <pre id="artifact-markdown" style="display:none;"></pre>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

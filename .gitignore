@@ -1,0 +1,23 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Generated knowledge base, database, and runtime data
+data/*
+!data/.gitkeep
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node artifacts
+node_modules/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
