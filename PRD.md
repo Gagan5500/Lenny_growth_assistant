@@ -67,7 +67,7 @@ The client brief was intentionally incomplete. Assumptions made:
   Viewer.
 - Session persistence (Postgres/SQLite), full message history per
   session.
-- Three-way LLM provider toggle (Anthropic / OpenAI / Ollama) with
+- LLM provider toggle (Anthropic / OpenAI / Groq / Ollama) with
   automatic fallback and truthful `provider_used` reporting.
 - Structured logging, health endpoint, Docker Compose one-command
   startup, automated tests.

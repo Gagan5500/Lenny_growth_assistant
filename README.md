@@ -16,7 +16,7 @@ dive).
 Frontend (vanilla JS, :3000) → FastAPI backend (:8000) → Postgres/SQLite
                                         │
                                         ├── RAG retriever (TF-IDF over 300+ transcripts)
-                                        └── LLM provider (Anthropic | OpenAI | Ollama)
+                                        └── LLM provider (Anthropic | OpenAI | Groq | Ollama)
 ```
 
 Full detail in [`architecture.md`](architecture.md).
@@ -28,7 +28,7 @@ Full detail in [`architecture.md`](architecture.md).
 - **[Ollama](https://ollama.com/)** installed and running on your host
   machine — this is the mandatory path for the local demo.
 - `git` (to clone the transcript archive).
-- Optional: an Anthropic or OpenAI API key if you want to try the cloud
+- Optional: an Anthropic, OpenAI, or Groq API key if you want to try the cloud
   provider path.
 
 ## Quick start (Docker Compose — recommended)
@@ -89,10 +89,10 @@ comments. Key ones:
 
 | Variable | Purpose | Default |
 |---|---|---|
-| `LLM_PROVIDER` | `anthropic` \| `openai` \| `ollama` | `ollama` |
+| `LLM_PROVIDER` | `anthropic` \| `openai` \| `groq` \| `ollama` | `ollama` |
 | `PROVIDER_FALLBACK_ORDER` | comma-separated retry order | `ollama` |
 | `OLLAMA_MODEL` | model tag to use locally | `llama3.1:8b` |
-| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` | only needed for those providers | empty |
+| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `GROQ_API_KEY` | only needed for those providers | empty |
 | `DATABASE_URL` | Postgres DSN or `sqlite:///...` | SQLite local file |
 | `TRANSCRIPTS_DIR` / `INDEX_PATH` | where ingestion reads/writes | `./data/...` |
 
@@ -110,6 +110,15 @@ PROVIDER_FALLBACK_ORDER=anthropic,ollama   # falls back to local if cloud fails
 No code changes needed — restart the backend and the new provider takes
 effect. The UI's sidebar badge and every response's `provider_used`
 field confirm which provider actually served each request.
+
+For Groq, set these values in `.env`:
+
+```bash
+LLM_PROVIDER=groq
+GROQ_API_KEY=gsk_...
+GROQ_MODEL=llama-3.3-70b-versatile
+PROVIDER_FALLBACK_ORDER=groq,ollama
+```
 
 ## Refreshing the knowledge base
 

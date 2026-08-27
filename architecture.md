@@ -43,7 +43,7 @@ Deployment topology below).
 | role | string | `user` \| `assistant` \| `system` |
 | content | text | |
 | skill_used | string, nullable | `grounded_qa` \| `ship30_essay` \| `artifact` |
-| provider_used | string, nullable | `anthropic` \| `openai` \| `ollama` \| `none` |
+| provider_used | string, nullable | `anthropic` \| `openai` \| `groq` \| `ollama` \| `none` |
 | sources | JSON, nullable | list of `{guest, episode_slug, chunk_preview, url}` |
 | created_at | datetime | |
 
@@ -142,7 +142,7 @@ see Future work.
 
 `app/agent/llm_provider.py` defines `LLMProvider` (abstract:
 `generate`, `is_configured`, `health_check`) with three implementations
-— `AnthropicProvider`, `OpenAIProvider`, `OllamaProvider` — selected by
+— `AnthropicProvider`, `OpenAIProvider`, `GroqProvider`, `OllamaProvider` — selected by
 `LLM_PROVIDER` and retried through `PROVIDER_FALLBACK_ORDER` via
 `generate_with_fallback()`. Every skill calls this one function; none of
 them know which provider actually served the request until it returns,
@@ -215,7 +215,7 @@ explicit security expectation:
 ## Model toggle & fallback behavior
 
 Set via env vars only — no code change required:
-- `LLM_PROVIDER=ollama|anthropic|openai` picks the primary.
+- `LLM_PROVIDER=ollama|anthropic|openai|groq` picks the primary.
 - `PROVIDER_FALLBACK_ORDER=ollama,anthropic` (comma-separated) is tried
   in order if the primary raises `ProviderError` (missing key,
   connection refused, timeout, non-2xx from Ollama).

@@ -110,6 +110,38 @@ class OpenAIProvider(LLMProvider):
         return self.is_configured()
 
 
+class GroqProvider(LLMProvider):
+    name = "groq"
+
+    def __init__(self):
+        self.settings = get_settings()
+
+    def is_configured(self) -> bool:
+        return bool(self.settings.groq_api_key)
+
+    def generate(self, system: str, messages: list[dict], max_tokens: int = 1500) -> str:
+        if not self.is_configured():
+            raise ProviderError(self.name, "GROQ_API_KEY not set")
+        try:
+            from openai import OpenAI
+        except ImportError as e:
+            raise ProviderError(self.name, f"openai package not installed: {e}")
+
+        client = OpenAI(api_key=self.settings.groq_api_key, base_url=self.settings.groq_base_url)
+        try:
+            resp = client.chat.completions.create(
+                model=self.settings.groq_model,
+                max_tokens=max_tokens,
+                messages=[{"role": "system", "content": system}, *messages],
+            )
+            return resp.choices[0].message.content or ""
+        except Exception as e:
+            raise ProviderError(self.name, str(e))
+
+    def health_check(self) -> bool:
+        return self.is_configured()
+
+
 class OllamaProvider(LLMProvider):
     name = "ollama"
 
@@ -158,6 +190,7 @@ class OllamaProvider(LLMProvider):
 _PROVIDERS = {
     "anthropic": AnthropicProvider,
     "openai": OpenAIProvider,
+    "groq": GroqProvider,
     "ollama": OllamaProvider,
 }
 

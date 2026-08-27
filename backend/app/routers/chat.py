@@ -50,7 +50,8 @@ def chat(payload: ChatRequest, db: Session = Depends(get_db)):
             detail=(
                 "No LLM provider could serve this request. If LLM_PROVIDER=ollama, "
                 "confirm `ollama serve` is running and the model is pulled "
-                "(`ollama pull <model>`). Otherwise check the configured API key."
+                "(`ollama pull <model>`). If LLM_PROVIDER=groq, set GROQ_API_KEY. "
+                "Otherwise check the configured API key."
             ),
         )
 
