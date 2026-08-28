@@ -33,7 +33,7 @@ class Message(Base):
     role = Column(String, nullable=False)  # "user" | "assistant" | "system"
     content = Column(Text, nullable=False)
     skill_used = Column(String, nullable=True)  # "grounded_qa" | "ship30_essay" | "artifact"
-    provider_used = Column(String, nullable=True)  # "anthropic" | "openai" | "groq" | "ollama"
+    provider_used = Column(String, nullable=True)  # "anthropic" | "openai" | "ollama"
     sources = Column(JSON, nullable=True)  # list of {episode, guest, url}
     created_at = Column(DateTime, default=dt.datetime.utcnow)
 

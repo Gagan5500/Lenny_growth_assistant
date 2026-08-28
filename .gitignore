@@ -1,23 +1,13 @@
-# Local configuration and secrets
 .env
-.env.*
-!.env.example
-
-# Generated knowledge base, database, and runtime data
-data/*
-!data/.gitkeep
-
-# Python artifacts
 __pycache__/
-*.py[cod]
+*.pyc
 .pytest_cache/
+data/lennys-podcast-transcripts/
+data/index/
+data/*.db
+*.db
 .venv/
 venv/
-
-# Node artifacts
 node_modules/
-
-# OS/editor files
 .DS_Store
-Thumbs.db
-.vscode/
+*.log

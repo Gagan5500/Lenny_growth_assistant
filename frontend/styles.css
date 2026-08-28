@@ -1,35 +1,31 @@
 :root {
-  --bg: #101315;
-  --panel: #171c1d;
-  --panel-2: #202729;
-  --panel-3: #252d2e;
-  --border: #303a3b;
-  --text: #edf1eb;
-  --text-dim: #9ca8a3;
-  --accent: #a8e06f;
-  --accent-ink: #192316;
-  --accent-dim: #354733;
-  --danger: #ff7b72;
-  --success: #83d6a0;
-  --radius: 9px;
+  --bg: #0f1115;
+  --panel: #161922;
+  --panel-2: #1d2130;
+  --border: #2a2f3d;
+  --text: #e6e8ee;
+  --text-dim: #9aa0ae;
+  --accent: #6c8cff;
+  --accent-dim: #3a4470;
+  --danger: #ff6b6b;
+  --success: #4caf7d;
+  --radius: 10px;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
   height: 100vh;
   overflow: hidden;
-  background-image: linear-gradient(135deg, rgba(168, 224, 111, 0.035), transparent 32%),
-    linear-gradient(315deg, rgba(255, 255, 255, 0.025), transparent 45%);
 }
 
 .app {
   display: grid;
-  grid-template-columns: 248px minmax(420px, 1fr) 390px;
+  grid-template-columns: 260px 1fr 420px;
   height: 100vh;
 }
 
@@ -44,24 +40,23 @@ body {
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  padding: 20px 16px 16px;
+  padding: 16px;
 }
-.sidebar-header h1 { font-size: 16px; margin: 0 0 16px; font-weight: 700; letter-spacing: 0.1px; }
+.sidebar-header h1 { font-size: 15px; margin: 0 0 12px; font-weight: 600; }
 .btn-primary {
   background: var(--accent);
-  color: var(--accent-ink);
+  color: white;
   border: none;
   border-radius: var(--radius);
-  padding: 10px 12px;
+  padding: 8px 12px;
   cursor: pointer;
   font-size: 13px;
-  font-weight: 700;
   width: 100%;
 }
 .btn-primary:hover { opacity: 0.9; }
-.session-list { flex: 1; overflow-y: auto; margin-top: 20px; }
+.session-list { flex: 1; overflow-y: auto; margin-top: 16px; }
 .session-item {
-  padding: 10px;
+  padding: 8px 10px;
   border-radius: 8px;
   font-size: 13px;
   color: var(--text-dim);
@@ -76,35 +71,27 @@ body {
 
 /* Chat pane */
 .chat-pane { display: flex; flex-direction: column; height: 100vh; }
-.chat-header {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 22px 28px 16px; border-bottom: 1px solid var(--border);
-  background: rgba(16, 19, 21, 0.82);
-}
-.eyebrow { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
-.chat-header h2 { margin: 5px 0 0; font-family: "Palatino Linotype", Georgia, serif; font-size: 20px; font-weight: 500; }
-.chat-header-note { color: var(--text-dim); font-size: 11px; }
-.messages { flex: 1; overflow-y: auto; padding: 28px; display: flex; flex-direction: column; gap: 18px; }
-.msg { max-width: min(78%, 720px); padding: 14px 16px; border-radius: var(--radius); line-height: 1.55; font-size: 14px; white-space: pre-wrap; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
-.msg.user { align-self: flex-end; background: var(--accent-dim); border: 1px solid rgba(168, 224, 111, 0.16); }
-.msg.assistant { align-self: flex-start; background: var(--panel-2); border: 1px solid var(--border); }
+.messages { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.msg { max-width: 75%; padding: 12px 14px; border-radius: var(--radius); line-height: 1.5; font-size: 14px; white-space: pre-wrap; }
+.msg.user { align-self: flex-end; background: var(--accent-dim); }
+.msg.assistant { align-self: flex-start; background: var(--panel-2); }
 .msg.error { align-self: center; background: #3a1f1f; color: var(--danger); border: 1px solid var(--danger); }
 .msg-meta { font-size: 11px; color: var(--text-dim); margin-top: 6px; }
 .sources { margin-top: 8px; font-size: 12px; }
 .source-chip {
-  display: inline-block; background: var(--panel-3); border: 1px solid var(--border);
+  display: inline-block; background: var(--panel); border: 1px solid var(--border);
   border-radius: 999px; padding: 2px 10px; margin: 2px 4px 0 0; color: var(--text-dim);
 }
 .artifact-link {
-  display: inline-block; margin-top: 10px; padding: 7px 11px; background: var(--accent);
-  color: var(--accent-ink); border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none;
+  display: inline-block; margin-top: 8px; padding: 6px 10px; background: var(--accent);
+  color: white; border-radius: 8px; font-size: 12px; cursor: pointer; text-decoration: none;
 }
 
 .composer {
   display: grid;
   grid-template-columns: 120px 1fr 90px;
   gap: 8px;
-  padding: 16px 28px 20px;
+  padding: 16px 24px;
   border-top: 1px solid var(--border);
   background: var(--panel);
 }
@@ -117,23 +104,19 @@ body {
   font-size: 13px;
   font-family: inherit;
   resize: none;
-  outline: none;
 }
-#skill-select:focus, #input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(168, 224, 111, 0.12); }
-#send-btn { border-radius: var(--radius); background: var(--accent); color: var(--accent-ink); border: none; cursor: pointer; font-weight: 700; }
-#send-btn:hover, .btn-primary:hover { filter: brightness(1.05); }
-#send-btn:disabled { opacity: 0.65; cursor: wait; }
+#send-btn { border-radius: var(--radius); background: var(--accent); color: white; border: none; cursor: pointer; }
 
 /* Artifact pane */
 .artifact-pane {
   border-left: 1px solid var(--border);
-  background: #151a1b;
+  background: var(--panel);
   display: flex;
   flex-direction: column;
 }
 .artifact-header {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 16px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 700;
+  padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600;
 }
 .artifact-header button {
   background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
@@ -143,19 +126,5 @@ body {
 #artifact-frame { flex: 1; border: none; background: white; }
 #artifact-markdown {
   flex: 1; overflow-y: auto; margin: 0; padding: 16px; white-space: pre-wrap;
-  font-family: "Cascadia Mono", Consolas, monospace; font-size: 12px; line-height: 1.65; color: var(--text); cursor: copy;
-}
-#artifact-markdown:focus { outline: 1px solid var(--accent); outline-offset: -1px; }
-
-@media (max-width: 1100px) {
-  .app { grid-template-columns: 220px minmax(400px, 1fr) 330px; }
-  .chat-header-note { display: none; }
-}
-
-@media (max-width: 900px) {
-  .app { grid-template-columns: 1fr; grid-template-rows: 1fr; }
-  .artifact-pane { display: none; }
-  .chat-header { padding: 16px 20px 13px; }
-  .messages { padding: 20px; }
-  .composer { padding: 12px 16px 16px; grid-template-columns: 112px 1fr 76px; }
+  font-family: ui-monospace, monospace; font-size: 13px; color: var(--text);
 }
